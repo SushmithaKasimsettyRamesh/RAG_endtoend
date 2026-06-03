@@ -1,0 +1,21 @@
+# RAG from Scratch — all free tools
+# Install with: pip install -r requirements.txt
+
+# Stage 1 — Document loading
+pymupdf>=1.24.0             # PDF reading (import as fitz)
+
+# Stage 2 — Text chunking
+langchain-text-splitters>=0.2.0
+
+# Stage 3 — Local embeddings (no API key needed)
+sentence-transformers>=3.0.0
+
+# Stage 4+5 — Vector store (free, persists to disk)
+chromadb>=0.5.0
+
+# Stage 6 — Free LLM (Groq free tier: 14,400 req/day)
+groq>=0.9.0
+
+# Utilities
+python-dotenv>=1.0.0        # Load .env for API keys
+rich>=13.0.0                # Pretty console output (optional but nice)

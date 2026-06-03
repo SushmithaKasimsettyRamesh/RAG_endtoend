@@ -1,0 +1,34 @@
+Python Programming — Core Concepts
+
+What is Python?
+Python is a high-level, general-purpose programming language created by Guido van Rossum and first released in 1991. It is known for its clean, readable syntax that resembles plain English. Python is used in web development, data science, machine learning, automation, and scripting. It is one of the most popular programming languages in the world and is the dominant language in the AI and data science ecosystem.
+
+Variables and Data Types
+A variable is a named container that stores a value. In Python you do not need to declare the type — Python figures it out automatically. The main data types are integers (whole numbers like 42), floats (decimal numbers like 3.14), strings (text like "hello"), booleans (True or False), lists (ordered collections like [1, 2, 3]), dictionaries (key-value pairs like {"name": "Alice", "age": 30}), and tuples (immutable ordered collections like (1, 2, 3)).
+
+Functions
+A function is a reusable block of code that performs a specific task. You define it once with the def keyword and can call it multiple times. Functions can accept input (called parameters) and return output (called return values). Keeping code in functions makes it organized, reusable, and easier to test. Python also supports lambda functions — small anonymous functions written in one line, useful for simple operations.
+
+Lists and List Operations
+A list in Python is an ordered, mutable collection of items. You can add items with append(), remove items with remove() or pop(), sort with sort(), and get the length with len(). Lists support slicing — you can get a subset of items with list[start:end]. List comprehensions are a concise way to create lists: [x*2 for x in range(10)] creates a list of doubled numbers from 0 to 18.
+
+Dictionaries
+A dictionary stores data as key-value pairs. You access a value by its key: person["name"]. You can add, update, and delete keys. Dictionaries are extremely fast for lookup — finding a value by key is O(1) regardless of how large the dictionary is. They are used everywhere in Python — JSON data, configuration settings, counting word frequencies, and more.
+
+Classes and Object Oriented Programming
+A class is a blueprint for creating objects. It bundles data (called attributes) and functions (called methods) together. For example, a Dog class might have attributes like name and breed, and methods like bark() and fetch(). You create an instance (object) from a class with Dog("Rex", "Labrador"). Python supports inheritance — a child class can inherit all the properties of a parent class and extend or override them.
+
+File Handling
+Python can read and write files using the open() function. The best practice is to use a context manager (with statement) which automatically closes the file even if an error occurs. You can open files in read mode ("r"), write mode ("w" — overwrites existing content), append mode ("a" — adds to existing content), or binary mode ("rb", "wb") for non-text files like images and PDFs.
+
+Exception Handling
+Exceptions are errors that occur during program execution. Instead of crashing, you can catch exceptions with try/except blocks. The try block contains the code that might fail. The except block handles the error gracefully. You can catch specific exception types like ValueError, FileNotFoundError, or KeyError. The finally block runs regardless of whether an exception occurred — useful for cleanup like closing database connections.
+
+Virtual Environments
+A virtual environment is an isolated Python environment for a specific project. It has its own set of installed packages separate from other projects. This prevents version conflicts — Project A might need numpy version 1.20 while Project B needs 1.26. You create one with python -m venv venv, activate it with source venv/bin/activate (Mac/Linux) or venv\Scripts\activate (Windows), and install packages with pip. Always use a virtual environment for every project.
+
+pip and Package Management
+pip is Python's package installer. You install packages with pip install package_name, uninstall with pip uninstall, and list installed packages with pip list. A requirements.txt file lists all packages a project needs — you generate it with pip freeze > requirements.txt and install from it with pip install -r requirements.txt. This is how you share a project so others can reproduce your exact environment.
+
+Comprehensions and Generators
+List comprehensions create lists in one line: [x**2 for x in range(10)]. Dictionary comprehensions create dictionaries: {k: v for k, v in items}. Generators are like list comprehensions but lazy — they produce items one at a time instead of all at once, saving memory. Use a generator when working with large datasets. The yield keyword turns a function into a generator.

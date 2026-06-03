@@ -1,0 +1,29 @@
+RAG System — Quick Reference Notes
+
+What is RAG?
+RAG stands for Retrieval-Augmented Generation. Instead of relying on an LLM's training data alone, RAG first retrieves relevant documents from your own knowledge base and injects them into the prompt as context before generating an answer. This grounds the LLM's response in your actual documents and dramatically reduces hallucination.
+
+The five pipeline stages are: ingest documents, chunk the text, embed chunks into vectors, store in a vector database, and at query time retrieve the most relevant chunks and pass them to the LLM to generate the final answer.
+
+Embedding Models
+This system uses the all-MiniLM-L6-v2 model from sentence-transformers. It outputs 384-dimensional vectors and runs entirely on your local CPU with no API key needed. The model is about 80MB and is cached after the first download.
+
+For higher quality embeddings you can swap in BAAI/bge-large-en-v1.5, which approaches the quality of OpenAI's text-embedding-ada-002 while remaining completely free. The interface is identical — just change the model name string.
+
+Chunking Strategy
+Documents are split using RecursiveCharacterTextSplitter from LangChain. The default chunk size is 500 characters with a 50-character overlap between adjacent chunks. The overlap ensures that a key fact sitting at the boundary between two chunks is not lost.
+
+The splitter tries to break on paragraph boundaries first, then line breaks, then sentence endings, then word boundaries as a last resort. This keeps chunks semantically coherent.
+
+Vector Storage
+ChromaDB is used as the vector database. It persists to disk at ./chroma_db and requires no cloud account. Cosine distance is used for similarity search. A distance score below 0.3 indicates high similarity. A score above 0.7 suggests the retrieved chunk may not be very relevant to the query.
+
+LLM Generation
+The Groq API provides free access to Llama 3 models. The llama3-8b-8192 model is fast (150+ tokens per second) and has a free tier of 14,400 requests per day. Get your free key at https://console.groq.com — no credit card required.
+
+The system prompt explicitly instructs the LLM to answer only from the provided context and to say "I don't have enough information" when the answer is not present. This is the key hallucination guard in the system.
+
+Evaluation
+The system evaluates at two layers. Retrieval quality is measured with precision-at-k: given the top k retrieved chunks, what fraction contain the expected answer? Generation quality is measured with an LLM-as-judge approach: a separate LLM call scores each answer on groundedness (is it supported by the context?), completeness (does it address the full question?), and conciseness.
+
+To add evaluation coverage, build a ground-truth set of 50 to 100 question-answer pairs and run them through the evaluate.py module.

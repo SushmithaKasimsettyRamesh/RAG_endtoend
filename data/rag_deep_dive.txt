@@ -1,0 +1,37 @@
+RAG and Vector Databases — Deep Dive
+
+What is RAG?
+RAG stands for Retrieval Augmented Generation. It is a technique that combines two systems — a retrieval system and a generation system. The retrieval system finds relevant pieces of information from a knowledge base. The generation system (an LLM) uses those pieces to compose an accurate, grounded answer. Without RAG, an LLM answers purely from its training data, which can be outdated, missing, or simply wrong. With RAG, every answer is grounded in documents you control.
+
+Why RAG Instead of Fine-tuning?
+Fine-tuning permanently bakes knowledge into the model. If the knowledge changes, you must re-train. RAG keeps knowledge external and updatable — add a new document to your data folder, re-index, and the system immediately knows the new information without touching the model. Fine-tuning is also expensive (requires GPUs and hours of training). RAG is cheap — just embedding and storage. For most business use cases, RAG is the right choice.
+
+The Retrieval Problem
+The core challenge in RAG is retrieval quality. If you retrieve the wrong chunks, even a perfect LLM gives a wrong answer. This is why precision@k matters — it measures how often your retrieval system actually finds the right document. Common reasons for poor retrieval: chunks are too large (too diluted), chunks are too small (missing context), the embedding model is weak, or the query phrasing doesn't match the document's phrasing.
+
+What is a Vector?
+A vector is a list of numbers that represents the meaning of a piece of text in a multi-dimensional space. For example, the sentence "The cat sat on the mat" might become [0.23, -0.41, 0.78, ...] — a list of 384 numbers (for the all-MiniLM-L6-v2 model). Similar sentences produce similar vectors. The distance between two vectors measures how similar their meanings are. This is how semantic search works — search by meaning rather than by keyword matching.
+
+What is Cosine Similarity?
+Cosine similarity measures the angle between two vectors. If two vectors point in the same direction (angle = 0°), their cosine similarity is 1.0 — maximum similarity. If they point in opposite directions (angle = 180°), similarity is -1.0. In practice, RAG uses cosine distance (1 minus cosine similarity), so a distance of 0.0 means identical and 1.0 means completely different. Most vector databases including ChromaDB support cosine distance natively.
+
+What is ChromaDB?
+ChromaDB is an open-source vector database that runs locally on your machine. It stores document chunks alongside their embeddings and metadata. It persists data to disk so your index survives restarts. ChromaDB supports cosine similarity search, metadata filtering (search only within a specific document), and collection management. For production at scale, teams often migrate to Pinecone, Weaviate, or Azure AI Search, but ChromaDB is ideal for learning and small-to-medium projects.
+
+Chunking Strategies
+How you chunk documents significantly affects retrieval quality. Fixed-size chunking splits text every N characters regardless of sentence structure — fast but can cut mid-sentence. Recursive character splitting tries paragraph breaks first, then sentences, then words — this is what LangChain's RecursiveCharacterTextSplitter does and it is the best general-purpose strategy. Semantic chunking uses embeddings to find natural topic boundaries in the text — highest quality but slowest. Chunk size of 500 characters with 50 character overlap is a good starting point for most documents.
+
+Hybrid Search
+Semantic search (vector similarity) is great for conceptual queries but can miss exact keyword matches. Keyword search (BM25, the algorithm used by Elasticsearch) is great for exact terms but misses semantic meaning. Hybrid search combines both — retrieve candidates using both methods, then merge and re-rank the results. Azure AI Search and most production RAG systems use hybrid search. It typically improves retrieval precision by 10-20% over either method alone.
+
+Re-ranking
+After retrieving top-K chunks, re-ranking applies a second, more powerful model to score each chunk specifically for relevance to the query. The initial retrieval is fast but approximate. The re-ranker is slower but more precise. A common setup is: retrieve top-20 chunks quickly, then re-rank to find the true top-3. This gives you both speed and accuracy. Cross-encoder models (like ms-marco-MiniLM-L-6-v2 from sentence-transformers) are commonly used as re-rankers and are completely free.
+
+Context Window Management
+Each LLM has a limit on how much text it can process at once — the context window. When you retrieve chunks and inject them into the prompt, you must stay within this limit. With Claude's 200,000 token context, this is rarely a problem. With smaller models, you may need to trim. Always leave room for the system prompt, the question, and the generated answer — not just the retrieved context. A safe rule is to use no more than 60% of the context window for retrieved chunks.
+
+Evaluating a RAG System
+There are four key metrics. Retrieval precision@k measures whether the right documents are being found. Answer groundedness measures whether the answer is supported by the retrieved context (no hallucination). Answer completeness measures whether the full question is addressed. Answer faithfulness measures whether the answer contradicts anything in the context. Tools like RAGAS (an open-source library) automate this evaluation. The LLM-as-judge approach uses a second AI call to score each answer, which is cheaper than human review and scales to thousands of test cases.
+
+Common Failure Modes in RAG
+The most common failure is retrieving irrelevant chunks when the query is too vague. Solution: improve chunking or use hybrid search. The second most common is the LLM ignoring the context and answering from training data. Solution: strengthen the system prompt constraints. The third is chunks that are too large and contain multiple topics — the embedding averages over everything and becomes unfocused. Solution: reduce chunk size. The fourth is metadata not being stored, so you cannot trace which document an answer came from. Solution: always store source filename and chunk index as metadata.

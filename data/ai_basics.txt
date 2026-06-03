@@ -1,0 +1,31 @@
+Introduction to Artificial Intelligence and Machine Learning
+
+What is Artificial Intelligence?
+Artificial Intelligence (AI) refers to computer systems that can perform tasks that normally require human intelligence. These tasks include understanding language, recognizing patterns, making decisions, and learning from experience. AI is not one single technology — it is a broad field that includes many different approaches and techniques.
+
+What is Machine Learning?
+Machine Learning is a subset of AI where systems learn from data instead of being explicitly programmed. Instead of writing rules like "if the email contains the word 'prize' then mark it as spam," a machine learning model looks at thousands of spam and non-spam emails and figures out the patterns on its own. The key idea is that the system improves automatically as it sees more data.
+
+Types of Machine Learning
+There are three main types of machine learning. In supervised learning, the model is trained on labeled data — for example, images that are already tagged as "cat" or "dog." The model learns to predict the correct label for new images. In unsupervised learning, the model finds patterns in data without any labels — for example, grouping customers by their shopping behavior without being told how many groups to create. In reinforcement learning, an agent learns by trial and error, receiving rewards for good actions and penalties for bad ones — this is how AlphaGo learned to play chess.
+
+What is a Neural Network?
+A neural network is a machine learning model inspired loosely by how the human brain works. It consists of layers of "neurons" (mathematical functions) connected to each other. Data flows through the input layer, gets transformed by hidden layers, and produces an output. The network learns by adjusting the strength of connections between neurons based on how wrong its predictions are — this process is called backpropagation.
+
+What is Deep Learning?
+Deep learning is machine learning using neural networks with many layers — sometimes hundreds. The word "deep" refers to the depth of the network (number of layers). Deep learning powers most modern AI — image recognition, speech-to-text, language translation, and large language models like GPT and Claude. It requires a lot of data and computing power but achieves remarkable results.
+
+What is a Large Language Model?
+A Large Language Model (LLM) is a deep learning model trained on massive amounts of text from the internet, books, and other sources. It learns the statistical patterns of language — which words tend to follow which other words. When you ask it a question, it generates a response word by word, each time predicting the most likely next word given everything before it. Examples include GPT-4, Claude, and Llama.
+
+What is a Token?
+LLMs don't work with words directly — they use tokens. A token is roughly 3-4 characters or about 0.75 of a word. The sentence "Hello world" is 2 tokens. A long document might be 10,000 tokens. Every LLM has a context window — the maximum number of tokens it can process at once. Claude's context window is very large (around 200,000 tokens). GPT-4 supports 128,000 tokens.
+
+What is Prompt Engineering?
+Prompt engineering is the practice of carefully crafting the input you give to an LLM to get better outputs. Small changes in how you phrase a question can dramatically change the quality of the answer. Techniques include giving the model a role ("You are an expert doctor"), providing examples in the prompt (called few-shot prompting), and asking the model to think step by step before answering (chain-of-thought prompting).
+
+What is Hallucination?
+Hallucination is when an AI model confidently states something that is factually wrong. This happens because LLMs are trained to predict likely-sounding text, not to verify facts. A model might invent a fake research paper citation, state wrong statistics, or describe an event that never happened. RAG (Retrieval Augmented Generation) is one of the main techniques for reducing hallucination by grounding the model's answers in real retrieved documents.
+
+What is Fine-tuning?
+Fine-tuning is the process of taking a pre-trained model and training it further on a smaller, specific dataset. For example, you might take a general LLM and fine-tune it on medical texts to make it better at answering healthcare questions. Fine-tuning is expensive but makes the model deeply specialized. It is different from RAG — fine-tuning changes the model's weights permanently, while RAG retrieves information at runtime without changing the model.
